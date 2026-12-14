@@ -1,31 +1,21 @@
-# CourtVision implementation plan
+# Implementation checklist
 
-Follow the [requirements](requirements.md) and [design](design.md). Use the [playback](playback.md) to rehearse the first working example. Check off a task only after its verification passes.
+## 01 · Offline replay
 
-## 1. Trace one question before scaling up
+- [x] R1 — Capture eight 2025 profiles and separate bid labels. Link the dated sources.
+- [x] R1–R2 — Run the interactive challenge and export a blind prompt.
+- [x] R3 — Verify the NET baseline and show extra and missed picks.
+- [x] R2–R3 — Test input isolation, invalid picks, reversed order and score extremes offline.
 
-- [ ] **T01 · Offline setup (R1).** Create a Python package, pytest workflow in GitHub Actions and a fictional two-season CSV. Ignore credentials, snapshots and local outputs. Verify tests pass without keys or network access.
-- [ ] **T02 · Data access (R1).** Probe free CBBD access for both seasons. Record field availability, units and usage terms. Flag missing metrics before writing real cases. Continue T03–T07 with fixtures if access is delayed.
-- [ ] **T03 · Snapshot (R1).** Normalize season, team ID, name, conference and adjusted ratings. Reject duplicate keys, unmatched joins and missing ratings in tests. Save the source date and checksum locally.
-- [ ] **T04 · Ranking (R2).** Implement rank_teams. Test season isolation, conference filters, lowest defensive rating first and all tied leaders.
-- [ ] **T05 · Independent check (R4).** Calculate the expected leaders directly from CSV rows without calling the tool. Test a correct result, reversed ordering and an omitted tie.
-- [ ] **T06 · CLI and budget (R2, R5).** Use a scripted model response to exercise the tool loop, structured answer and six-call limit. Verify a restart preserves spend and that projected costs above $5 per run or $10 overall block calls, including judge calls and retries.
-- [ ] **T07 · Phoenix walkthrough (R5, R8).** Trace one fictional ranking question locally. Find the input, arguments, rows, answer and grade by case ID. Replay a deliberately incorrect test answer and annotate the cause. Exclude this demonstration from experiment results.
+## 01 · Next small steps
 
-**First review:** Can someone explain the grade from the trace alone? Resolve missing evidence before expanding the suite.
+- [ ] R2 — Run one fresh model conversation with the exported prompt. Save its first output, model, date and score. Review the closest call using [playback](playback.md).
+- [ ] R4–R5 — Verify free historical access and usage rights. Reconstruct one season from a documented pre-announcement cutoff. Freeze eligibility and bid counts before viewing outcomes.
+- [ ] R5 — Add one validated metric at a time. Test joins, dates and missing values. Keep unsupported metrics out of prompts.
+- [ ] R6 — Build typed résumé tools and independent reference checks. Cover false premises, missing data, ties and ambiguous questions. Automate offline tests in CI.
+- [ ] R7 — Enforce run and project budgets including retries and judge calls. Trace one case through local Phoenix before scaling.
+- [ ] R6–R8 — Freeze 20 development and five holdout prompts. Run V1, blind review, V2 and a targeted V3. Evaluate the frozen candidate against V1 once on the holdout.
+- [ ] R8 — Publish actual results, limitations, one redacted trace and one observed review problem. Check existing Phoenix features before proposing a fix.
+- [ ] R4–R6 — Extend to seeds only after sampling a wider range of teams and verifying seed labels.
 
-## 2. Freeze the evaluation
-
-- [ ] **T08 · Remaining tools (R2).** Add get_team_stats, compare_teams and filter_teams. Test aliases, signed differences, combined filters, default season disclosure, ambiguous metrics and unavailable player data.
-- [ ] **T09 · Case set (R3).** Validate the real snapshot from T02–T03. Write 20 development and five separate holdout cases, including cross-season questions and false premises. Manually check independent references. Freeze the split and preselect ten development cases for blind review.
-- [ ] **T10 · Scoring (R4–R6).** Test answer, tool choice, arguments and efficiency separately. Accept equivalent paths, catch rounding errors beyond tolerance and flag unsupported claims. Verify only questions reach the agent. Test the explanation rubric on fictional examples.
-
-## 3. Run, review and decide
-
-- [ ] **T11 · Baseline (R5–R6).** Run V1 on development cases. Record settings, versions, timing, tokens and spend. Blindly label the ten explanations in Phoenix before revealing grades. Report judge agreement, false passes and false failures with reasons.
-- [ ] **T12 · Diagnosis (R7–R8).** Run V2 changing only tool descriptions and metric context. Label each failed development case with cause, trace evidence and next step. Count causes and inspect regressions. Rescore all versions if a grader changes.
-- [ ] **T13 · Targeted change (R7–R8).** Test one evidence-backed V3 fix. If no recurring issue emerges, document that finding. Repeat unstable cases three times separately. Select by passes, then fewer unsupported answers, then lower cost.
-- [ ] **T14 · Final check (R7).** Freeze settings and graders. Run V1 and the selected candidate on the same five holdouts. Report paired wins, losses, ties, errors, latency, tokens and cost. Separate judge spend. Document limitations and avoid tuning on these results.
-- [ ] **T15 · Publish (R5–R8).** Verify Mac setup from a clean checkout. Lead the README with actual results and one annotated trace. Include an architecture diagram, reproduction steps and sanitized screenshots. Check existing Phoenix features before proposing one improvement grounded in observed friction and a measurable outcome.
-
-Reserve reviewer time for checking references, blind annotation and the final decision. Keep the total hands-on target at 3–5 hours.
+Experiments 02–04 remain [future work](../README.md).
