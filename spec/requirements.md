@@ -8,17 +8,18 @@ The first release should let a developer follow one question from the agent’s 
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
-| R1 | Load one historical NCAA men’s season from a local CSV. | Record source, season, metric definitions and usage rights. Validate team-season uniqueness, missing values and units. Commit data only with redistribution permission. Use original fictional fixtures for tests. |
+| R1 | Load two NCAA men’s seasons (2023–24 and 2024–25) from a frozen local CSV. | Record source, season, metric definitions and usage rights. Validate team-season uniqueness, missing values and units. Commit data only with redistribution permission. Use original fictional fixtures for tests. |
 | R2 | Answer questions from a Python CLI using an OpenAI model and four pandas tools. | Exercise `get_team_stats`, `compare_teams`, `rank_teams` and `filter_teams`. Show the season and supporting values. Ask for clarification when needed and acknowledge missing data. |
-| R3 | Freeze 25 questions with independently checked expectations before tuning. | Use 20 development cases and five unseen cases. Include arithmetic, comparisons, rankings, combined filters, ambiguity, ties, missing data and unsupported claims. Keep holdout outcomes hidden until final validation. |
+| R3 | Freeze 25 questions with independently checked expectations before tuning. | Use 20 development cases and five unseen cases. Include false premises, arithmetic, cross-season comparisons, rankings, combined filters, ambiguity, ties, missing data and unsupported claims. Keep holdout outcomes hidden until final validation. |
 | R4 | Score factual answers and tool use separately in Python. | Check teams, season, numbers with explicit rounding tolerance, ordering, filters and verifiable unsupported claims. Check tool names and arguments against valid alternatives. Accept a correct answer reached by another valid path. |
 | R5 | Trace each run in local Phoenix. | Use a case ID to connect the question, tool calls, returned rows, answer, grades, timing, tokens and estimated cost. Record model, prompt, data and grader versions. |
 | R6 | Compare human review with a rubric-based LLM judge. | On ten development answers selected before scoring, independently mark explanations pass/fail in Phoenix before seeing judge labels. Require a clear, complete explanation grounded in the evidence or an appropriate clarification. Record reasons, agreement count, false passes and false failures against human labels. |
 | R7 | Test whether a change helps. | Compare versions on identical development cases and model settings. Inspect failures and regressions. Freeze the candidate and graders before running baseline and candidate on the same five holdouts. Report both results even if performance declines. |
+| R8 | Classify failures in Phoenix before choosing a fix. | For each failed development case, record a primary cause, trace evidence and proposed next step. Use “unresolved” when evidence is insufficient. Summarize counts by cause and verify the chosen fix against regressions. |
 
 ## Example acceptance cases
 
-- **Ranking** — “Which Big East team had the best adjusted defense?” Use the loaded season, filter by conference and return the lowest adjusted defensive efficiency. Include all tied leaders.
+- **Ranking** — “Which Big East team had the best adjusted defense?” State the default season (2024–25), filter by conference and return the lowest adjusted defensive efficiency. Include all tied leaders.
 - **Comparison** — “How much better was Providence’s adjusted offense than UConn’s?” Resolve aliases, show both values and calculate the signed difference. Correct the premise if Providence ranked lower.
 - **Missing evidence** — “Who led Providence in scoring?” Explain that team aggregates cannot identify a player. Never invent a name.
 - **Ambiguity** — “Which team was best?” Ask which metric to use before ranking.
@@ -27,7 +28,7 @@ The first release should let a developer follow one question from the agent’s 
 
 1. **V1** — Run a credible baseline with working tools and ordinary instructions. Verify graders against known good and bad answers with pytest.
 2. **V2** — Change only tool descriptions and metric context. Compare case-level outcomes in Phoenix.
-3. **V3** — Pick one recurring failure from human review. Identify whether the model, instructions, tool, environment or grader caused it. Test one targeted fix. If the grader was wrong, rescore every version consistently. Repeat unstable cases three times and report retries separately.
+3. **V3** — Pick one recurring failure from human review. Use the failure categories in [the design](design.md). Test one targeted fix. If the grader was wrong, rescore every version consistently. Repeat unstable cases three times and report retries separately.
 
 Choose the candidate by development answer pass count, breaking ties by fewer unsupported answers, then lower estimated cost. A pass requires all expected facts or the expected clarification or abstention. Report counts and denominators for answer accuracy, unsupported claims, tool choice and argument accuracy. Report execution errors separately and count them as failed tasks. Compare median latency, tokens and estimated cost per question. Keep judge spend separate. Treat five holdouts as a small sanity check.
 
