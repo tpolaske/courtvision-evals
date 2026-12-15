@@ -33,6 +33,28 @@ We chose the eight teams after the announcement. This measures agreement on a kn
 
 </details>
 
+## Does more evidence change the decision?
+
+Compare three views of the same eight teams using one model. This first increment works offline with manual responses.
+
+```sh
+mkdir -p local
+python3 context_eval.py > local/trial.json
+```
+
+1. Open the trial file. Fill in the model and a trial name. Use the same model settings in three fresh chats with browsing disabled. Send only the decoded prompt for each condition (NET, quadrants, both). To print a clean prompt, use the command below with each condition name.
+2. Keep each first answer in the corresponding answer field. Use JSON newline escapes, for example `"A B C D\nExplanation here"`. Keep any invalid responses for review. The scorer rejects incomplete trials. Record failures separately and avoid silently replacing them.
+3. Before scoring, check which claims each prompt supports. Then run the comparison.
+
+```sh
+python3 -c 'from context_eval import *; print(prompts(load_profiles())["net"])'
+python3 context_eval.py --score local/trial.json
+```
+
+The output separates the NET sorting rule from the model given NET alone. Added and dropped IDs compare each response with the model’s NET picks. Matches count agreement out of four. Prompt hashes identify the exported text. This manual workflow cannot verify what was pasted. One replay can reveal a changed decision but cannot establish general improvement.
+
+Next steps are an opt-in OpenAI runner with a cumulative $5 budget, Phoenix review of grader disagreements and bounded prompt experiments with human approval. See the [research plan](spec/requirements.md).
+
 ## Experiment roadmap
 
 | Experiment | Question | Benchmark |

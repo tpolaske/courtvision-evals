@@ -9,7 +9,8 @@
 
 ## 01 · Next small steps
 
-- [ ] R9 — Export three blind evidence variants and compare one complete set of manually submitted responses offline.
+- [x] R9 — Export three blind evidence variants and verify offline comparison with synthetic responses.
+- [ ] R9 — Collect the first real paired trial and inspect changed picks.
 - [ ] R7 — Add an opt-in OpenAI runner with a persistent $5 project limit. Verify budget exhaustion, retry charging and restart behavior with mocks.
 - [ ] R10 — Test all four combinations of correct or incorrect picks and supported or unsupported explanations. Blind the reviewer to outcome labels.
 - [ ] R11 — After validating graders and collecting independent cases, run at most three isolated trials. Verify rejected changes leave the baseline untouched and promotion needs human approval.
