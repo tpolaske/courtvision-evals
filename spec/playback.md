@@ -23,3 +23,7 @@ Read the explanation without the score if possible. Mark each factual claim supp
 A well-supported disagreement with the committee can pass the evidence check. A correct selection with invented facts fails it. Keep these two judgments separate when the review moves into Phoenix.
 
 For the next experiment, choose one missing piece of evidence and explain how it could change a decision. Freeze that hypothesis before looking at another season.
+
+## 5. Did the extra evidence help?
+
+Give one fresh session NET alone, another quadrant records alone and a third both. Save each first response. Before revealing team names, check the closest-call explanation against only the columns that session saw. Which claims were impossible to verify? Then reveal the bids. Did extra evidence change a pick, improve the explanation, both or neither? Repeat on independent seasons before drawing conclusions.
